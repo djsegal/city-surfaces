@@ -35,9 +35,7 @@ import torch.nn.functional as F
 from torch import nn
 
 from network.mynn import Norm2d, Upsample
-from network.wider_resnet import wrn38
 from network.SEresnext import se_resnext50_32x4d, se_resnext101_32x4d
-from network.Resnet import resnet50, resnet101
 import network.hrnetv2 as hrnetv2
 
 from runx.logx import logx
@@ -53,10 +51,12 @@ class get_resnet(nn.Module):
         elif trunk_name == 'seresnext-101':
             resnet = se_resnext101_32x4d()
         elif trunk_name == 'resnet-50':
+            from network.Resnet import resnet50
             resnet = resnet50()
             resnet.layer0 = nn.Sequential(resnet.conv1, resnet.bn1,
                                           resnet.relu, resnet.maxpool)
         elif trunk_name == 'resnet-101':
+            from network.Resnet import resnet101
             resnet = resnet101()
             resnet.layer0 = nn.Sequential(resnet.conv1, resnet.bn1,
                                           resnet.relu, resnet.maxpool)
@@ -105,6 +105,7 @@ def get_trunk(trunk_name, output_stride=8):
     assert output_stride == 8, 'Only stride8 supported right now'
 
     if trunk_name == 'wrn38':
+        from network.wider_resnet import wrn38
         #
         # FIXME: pass in output_stride once we support stride 16
         #
@@ -113,6 +114,7 @@ def get_trunk(trunk_name, output_stride=8):
         s4_ch = 256
         high_level_ch = 4096
     elif trunk_name == 'xception71':
+        from network.xception import xception71
         backbone = xception71(output_stride=output_stride, BatchNorm=Norm2d,
                               pretrained=True)
         s2_ch = 64
