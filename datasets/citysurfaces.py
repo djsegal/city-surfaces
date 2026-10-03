@@ -61,16 +61,16 @@ Label = namedtuple( 'Label' , [
 
 labels = [
     #       name                     id    trainId     color
-    Label(  'concrete'             ,  1 ,        0 , (255, 127, 14) ),
-    Label(  'bricks'               ,  2 ,        1 , (43,  160, 43) ),
-    Label(  'granite'              ,  3 ,        2 , (31,  119, 179) ),
-    Label(  'asphalt'              ,  4 ,        3 , (153, 153, 153) ),
-    Label(  'mixed'                ,  5 ,        4 , (214, 39,  40) ),
-    Label(  'road'                 ,  6 ,        5 , (54,  54,  54) ),
+    Label(  'concrete'             ,  1 ,        0 , (255, 97, 39) ),
+    Label(  'bricks'               ,  2 ,        1 , (244, 35,232) ),
+    Label(  'granite'              ,  3 ,        2 , (102,102,153) ),
+    Label(  'asphalt'              ,  4 ,        3 , ( 85, 85, 85) ),
+    Label(  'mixed'                ,  5 ,        4 , (204,153,102) ),
+    Label(  'road'                 ,  6 ,        5 , (128, 64,128) ),
     Label(  'background'           ,  7 ,        6 , (0,  0,  0) ),
-    Label(  'granite block-stone'  ,  8 ,        7 , (138, 0,   138) ),
-    Label(  'hexagonal'            ,  9 ,        8 , (240, 110, 170) ),
-    Label(  'cobblestone'          ,  10,        9 , (139, 109, 48) ),
+    Label(  'granite block-stone'  ,  8 ,        7 , (236,  0, 140) ),
+    Label(  'hexagonal'            ,  9 ,        8 , (125, 125, 125) ),
+    Label(  'cobblestone'          ,  10,        9 , (133, 96, 168) ),
 ]
 
 
@@ -142,16 +142,16 @@ class Loader(BaseLoader):
         self.build_epoch()
 
     def fill_colormap(self):
-        palette = [255, 127, 14,
-                   43,  160, 43,
-                   31,  119, 179,
-                   153, 153, 153,
-                   214, 39,  40,
-                   54,  54,  54,
-                   0,   0,   0,
-                   138, 0,   138,
-                   240, 110, 170,
-                   139, 109, 48]
+        palette = [255, 97, 39,
+                   244, 35, 232,
+                   102, 102, 153,
+                   85, 85, 85,
+                   204, 153, 102,
+                   128, 64, 128,
+                   0, 0, 0,
+                   236, 0, 140,
+                   125, 125, 125,
+                   133, 96, 168]
 
         zero_pad = 256 * 3 - len(palette)
         for i in range(zero_pad):
